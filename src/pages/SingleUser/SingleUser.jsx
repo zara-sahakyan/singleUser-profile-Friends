@@ -3,7 +3,7 @@
 import {useEffect, useState} from 'react';
 import {useNavigate, useParams} from 'react-router-dom';
 
-function SingleUser () {
+function SingleUser({friends, setFriends}) {
   const {id} = useParams ();
   const [user, setUser] = useState (null);
   const navigate = useNavigate ();
@@ -22,16 +22,13 @@ function SingleUser () {
   if (!user) return <p>Loading user details...</p>;
 
   const addToFriends = () => {
-    const existing = JSON.parse (localStorage.getItem ('friends')) || [];
-
-    const alreadyAdded = existing.some (f => f.id === user.id);
+    const alreadyAdded = friends.some (f => f.id === user.id);
     if (!alreadyAdded) {
-      existing.push (user);
-      localStorage.setItem ('friends', JSON.stringify (existing));
+      setFriends ([...friends, user]);
     }
-
     navigate ('/friends');
   };
+
   return (
     <div className="single-user">
       <h1>
